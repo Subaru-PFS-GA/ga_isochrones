@@ -51,9 +51,12 @@ class DartmouthReader(IsoGridReader):
         'm15': -1.5,
         'm20': -2.0,
         'm25': -2.5,
-        #'m30': -3.0,
-        #'m35': -3.5, not full grid points here
-        #'m40': -4.0,
+
+        # Only for [a/Fe] = +0.4
+        'm30': -3.0,
+        'm35': -3.5,
+        'm40': -4.0,
+
         'p00':  0.0,
         'p02':  0.2,
         'p03':  0.3,
@@ -61,7 +64,7 @@ class DartmouthReader(IsoGridReader):
     }
 
     A_Fe_map = {
-        #'m2': -0.2,
+        'm2': -0.2,
         'p0':  0.0,
         'p2':  0.2,
         'p4':  0.4,
@@ -92,6 +95,9 @@ class DartmouthReader(IsoGridReader):
 
         parser.add_argument('--alpha', type=str, help='Alpha abundance.\n')
         parser.add_argument('--helium', type=str, help='Helium abundance.\n')
+        
+        parser.add_argument('--young', action='store_true', dest='read_young', help='Helium abundance.\n')
+        parser.add_argument('--no-young', action='store_false', dest='read_young', help='Helium abundance.\n')
 
     def parse_args(self, args):
         super().parse_args(args)
@@ -100,6 +106,8 @@ class DartmouthReader(IsoGridReader):
             self._alpha = args['alpha']
         if 'helium' in args and args['helium'] is not None:
             self._helium = args['helium']
+        if 'read_young' in args and args['read_young'] is not None:
+            self._read_young = args['read_young']
 
     def _get_filename(self, Fe_H, A, Y, photometry, postfix=''):
         return os.path.join(self._in, photometry, self._file_pattern.format(Fe_H, A, Y, photometry, postfix))
@@ -163,7 +171,8 @@ class DartmouthReader(IsoGridReader):
         for Fe_H in DartmouthReader.Fe_H_map:
             df1 = self._read_file(Fe_H, alpha, helium, photometry)           # old
             if not read_young:
-                data[Fe_H] = df1
+                if df1 is not None:
+                    data[Fe_H] = df1
             else:
                 df2 = self._read_file(Fe_H, alpha, helium, photometry, '_2')     # young
                 if df2 is not None:
