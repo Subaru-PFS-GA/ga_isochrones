@@ -41,7 +41,7 @@ class DartmouthReader(IsoGridReader):
         },
         'PanSTARRS': {
             'source': [ 'open', 'gp1', 'rp1', 'ip1', 'zp1', 'yp1', 'wp1' ],
-            'dest': [ 'ps_o', 'ps_g', 'ps_r', 'ps_i', 'ps_z', 'ps_y', 'ps_w' ]
+            'dest': [ 'ps1_o', 'ps1_g', 'ps1_r', 'ps1_i', 'ps1_z', 'ps1_y', 'ps1_w' ]
         }
     }
 
